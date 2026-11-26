@@ -19,5 +19,5 @@ void app_main(void)
              (chip_info.features & CHIP_FEATURE_BT) ? " BT" : "",
              (chip_info.features & CHIP_FEATURE_IEEE802154) ? " IEEE802154" : "");
     ESP_LOGI(TAG, "Chip model: %d", chip_info.model);
-    
+    ESP_LOGI(TAG, "Chip revision: v%d.%d", chip_info.revision / 100, chip_info.revision % 100);    
 }
