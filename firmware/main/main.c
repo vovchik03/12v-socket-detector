@@ -2,6 +2,7 @@
 #include <esp_log.h>
 #include <esp_chip_info.h>
 #include <esp_system.h>
+#include <inttypes.h>
 
 static const char *TAG = "main";
 static const char *VERSION = "0.1.0";
@@ -18,6 +19,7 @@ void app_main(void)
              (chip_info.features & CHIP_FEATURE_BLE) ? " BLE" : "",
              (chip_info.features & CHIP_FEATURE_BT) ? " BT" : "",
              (chip_info.features & CHIP_FEATURE_IEEE802154) ? " IEEE802154" : "");
-    ESP_LOGI(TAG, "Chip model: %d", chip_info.model);
+    ESP_LOGI(TAG, "Chip model: %d %s", chip_info.model, CONFIG_IDF_TARGET);
     ESP_LOGI(TAG, "Chip revision: v%d.%d", chip_info.revision / 100, chip_info.revision % 100);    
+    ESP_LOGI(TAG, "Heap size: %" PRIu32 " bytes", esp_get_free_heap_size());
 }
