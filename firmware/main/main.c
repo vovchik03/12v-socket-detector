@@ -7,6 +7,28 @@
 static const char *TAG = "main";
 static const char *VERSION = "0.1.0";
 
+static const char *reset_reason_to_string(esp_reset_reason_t reason){
+    switch(reason){
+        case ESP_RST_UNKNOWN: return "unknown";
+        case ESP_RST_POWERON: return "power-on";
+        case ESP_RST_EXT: return "external_pin";
+        case ESP_RST_SW: return "software";
+        case ESP_RST_PANIC: return "exception";
+        case ESP_RST_INT_WDT: return "interrupt";
+        case ESP_RST_TASK_WDT: return "task";
+        case ESP_RST_WDT: return "wdt";
+        case ESP_RST_DEEPSLEEP: return "deepsleep";
+        case ESP_RST_BROWNOUT: return "brownout";
+        case ESP_RST_SDIO: return "SDIO";
+        case ESP_RST_USB: return "USB";
+        case ESP_RST_JTAG: return "JTAG";
+        case ESP_RST_EFUSE: return "efuse_err";
+        case ESP_RST_PWR_GLITCH: return "power_glitch";
+        case ESP_RST_CPU_LOCKUP: return "CPU";
+        default: return "unknown";
+    }
+
+}
 void app_main(void)
 {
     esp_chip_info_t chip_info;
@@ -22,4 +44,5 @@ void app_main(void)
     ESP_LOGI(TAG, "Chip model: %d %s", chip_info.model, CONFIG_IDF_TARGET);
     ESP_LOGI(TAG, "Chip revision: v%d.%d", chip_info.revision / 100, chip_info.revision % 100);    
     ESP_LOGI(TAG, "Heap size: %" PRIu32 " bytes", esp_get_free_heap_size());
+    ESP_LOGI(TAG, "Reset reason: %s", reset_reason_to_string((esp_reset_reason())));
 }
