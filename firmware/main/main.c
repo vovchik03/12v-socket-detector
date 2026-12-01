@@ -47,6 +47,6 @@ void app_main(void)
     ESP_LOGI(TAG, "Chip revision: v%d.%d", chip_info.revision / 100, chip_info.revision % 100);    
     ESP_LOGI(TAG, "Heap size: %" PRIu32 " bytes", esp_get_free_heap_size());
     ESP_LOGI(TAG, "Reset reason: %s", reset_reason_to_string(esp_reset_reason()));
-    //vTaskDelay(pdMS_TO_TICKS(500));
-    //esp_restart();
+
+
 }
