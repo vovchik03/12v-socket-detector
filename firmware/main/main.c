@@ -52,7 +52,7 @@ void app_main(void)
     ESP_LOGI(TAG, "Chip revision: v%d.%d", chip_info.revision / 100, chip_info.revision % 100);    
     ESP_LOGI(TAG, "Heap size: %" PRIu32 " bytes", esp_get_free_heap_size());
     ESP_LOGI(TAG, "Reset reason: %s", reset_reason_to_string(esp_reset_reason()));
-    
+   
     gpio_config_t gpio_config_blink = {
     .pin_bit_mask = (1ull << BLINK_GPIO),
     .mode = GPIO_MODE_OUTPUT,
@@ -60,6 +60,8 @@ void app_main(void)
     .pull_down_en = GPIO_PULLDOWN_DISABLE,
     .intr_type = GPIO_INTR_DISABLE,
     };
+
+    ESP_ERR_CHECK(gpio_reset_pin(BLINK_GPIO));
 
     int blink_count = 0;
     gpio_config(&gpio_config_blink);
