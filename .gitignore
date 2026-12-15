@@ -19,3 +19,10 @@ PLAN.md
 
 #Build
 build/
+
+#KiCad
+.history/
+*.lck
+*.kicad_prl
+*-backups/
+fp-info-cache

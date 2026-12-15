@@ -6,6 +6,7 @@
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
 #include <driver/gpio.h>
+#include <esp_app_desc.h>
 
 #define BLINK_GPIO 2
 
@@ -52,6 +53,8 @@ void app_main(void)
     ESP_LOGI(TAG, "Chip revision: v%d.%d", chip_info.revision / 100, chip_info.revision % 100);    
     ESP_LOGI(TAG, "Heap size: %" PRIu32 " bytes", esp_get_free_heap_size());
     ESP_LOGI(TAG, "Reset reason: %s", reset_reason_to_string(esp_reset_reason()));
+    //ESP_LOGI(TAG, "Descr version: %d",esp_app_desc().version);
+    esp_app_get_description();
    
     gpio_config_t gpio_config_blink = {
     .pin_bit_mask = (1ull << BLINK_GPIO),
