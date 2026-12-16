@@ -43,12 +43,12 @@ void app_main(void)
     esp_chip_info(&chip_info);
     ESP_LOGI(TAG, "Firmware version: %s", VERSION);
     ESP_LOGI(TAG, "Chip cores: %d", chip_info.cores);
-    ESP_LOGI(TAG, "Chip features: %s%s%s%s%s",
+  /*  ESP_LOGI(TAG, "Chip features: %s%s%s%s%s",
              (chip_info.features & CHIP_FEATURE_EMB_FLASH) ? " EMB_FLASH" : "",
              (chip_info.features & CHIP_FEATURE_WIFI_BGN) ? " WIFI_BGN" : "",
              (chip_info.features & CHIP_FEATURE_BLE) ? " BLE" : "",
              (chip_info.features & CHIP_FEATURE_BT) ? " BT" : "",
-             (chip_info.features & CHIP_FEATURE_IEEE802154) ? " IEEE802154" : "");
+             (chip_info.features & CHIP_FEATURE_IEEE802154) ? " IEEE802154" : "");*/
     ESP_LOGI(TAG, "Chip model: %d %s", chip_info.model, CONFIG_IDF_TARGET);
     ESP_LOGI(TAG, "Chip revision: v%d.%d", chip_info.revision / 100, chip_info.revision % 100);    
     ESP_LOGI(TAG, "Heap size: %" PRIu32 " bytes", esp_get_free_heap_size());
@@ -64,12 +64,11 @@ void app_main(void)
     .intr_type = GPIO_INTR_DISABLE,
     };
 
-    ESP_ERR_CHECK(gpio_reset_pin(BLINK_GPIO));
 
     int blink_count = 0;
     gpio_config(&gpio_config_blink);
     
-    // main loop
+
     while (1){
         ESP_LOGI(TAG, "blink #%d", ++blink_count);
         gpio_set_level(BLINK_GPIO, 1);
@@ -77,6 +76,7 @@ void app_main(void)
         gpio_set_level(BLINK_GPIO, 0);
         vTaskDelay(pdMS_TO_TICKS(500));
         
+    
     }
 
 }
